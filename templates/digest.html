@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteBrief, {{ date }}</title>
+<style>
+  :root { --ink:#17212b; --muted:#56636f; --line:#d9dee3; --page:#f3f5f6; --card:#fff; --accent:#0b6470; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width:46rem; margin:0 auto; padding:2.5rem 1rem 4rem; }
+  h1, h2 { font-family:Charter, Cambria, Georgia, serif; line-height:1.25; }
+  h1 { font-size:2.75rem; margin:0; letter-spacing:-.02em; }
+  header { border-bottom:3px double var(--ink); padding-bottom:1rem; margin-bottom:1.5rem; }
+  header p { margin:.25rem 0 0; color:var(--muted); }
+  article, .empty { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1rem 1.25rem; margin-bottom:.75rem; }
+  article { display:grid; grid-template-columns:4rem 1fr; gap:1rem; }
+  .score { text-align:right; font:1.6rem/1.2 Charter, Cambria, Georgia, serif; font-variant-numeric:tabular-nums; }
+  .score small { display:block; font:.75rem "Segoe UI", system-ui, sans-serif; color:var(--muted); }
+  h2 { font-size:1.2rem; margin:0 0 .35rem; overflow-wrap:anywhere; }
+  h2 a { color:var(--ink); text-decoration:none; }
+  a { color:var(--accent); }
+  h2 a:hover { text-decoration:underline; }
+  article p { margin:.2rem 0; color:var(--muted); font-size:.9rem; }
+  .new { color:#fff; background:var(--accent); border-radius:3px; padding:0 .4rem; }
+  @media (max-width:30rem) { article { grid-template-columns:3rem 1fr; gap:.75rem; padding:.85rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ByteBrief</h1>
+    <p>{{ date }}, generated at {{ time }}</p>
+    {% if saved_only %}
+    <p>{{ articles|length }} saved articles from your history</p>
+    {% else %}
+    <p>Total articles collected: {{ total }}. Matching your keywords: {{ articles|length }}. New: {{ new_count }}.</p>
+    {% endif %}
+  </header>
+
+  {% for a in articles %}
+  <article>
+    <div class="score">{{ a.points if a.points is not none and a.points != "" else "–" }}<small>points</small></div>
+    <div>
+      <h2>{% if a.url %}<a href="{{ a.url }}" rel="noopener noreferrer">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</h2>
+      <p>By {{ a.author or "unknown author" }}.
+         Comments: {{ a.comments if a.comments is not none and a.comments != "" else "not shown" }}.
+         {% if a.discussion_url %}<a href="{{ a.discussion_url }}" rel="noopener noreferrer">Read the discussion</a>{% endif %}</p>
+      <p>Matched: {{ a.keywords }} {% if a.is_new %}<span class="new">New</span>{% endif %}</p>
+    </div>
+  </article>
+  {% else %}
+  <div class="empty">No articles matched your keywords this time. Add more keywords in
+    config/settings.json or collect more pages with --pages.</div>
+  {% endfor %}
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "website_url": "https://news.ycombinator.com/",
+  "keywords": [
+    "Python",
+    "AI",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "LLM",
+    "Claude",
+    "Anthropic",
+    "Open Source",
+    "Programming",
+    "Software Engineering",
+    "Git",
+    "JavaScript",
+    "Web Development",
+    "Data Science",
+    "Automation",
+    "Developer Tools",
+    "Selenium",
+    "Linux",
+    "Chrome",
+    "Technology"
+],
+  "max_pages": 2,
+  "max_articles": 0,
+  "headless": false,
+  "page_load_timeout": 30,
+  "wait_timeout": 15,
+  "request_delay_seconds": 30,
+  "csv_path": "data/articles.csv",
+  "reports_dir": "reports",
+  "report_enabled": true,
+  "logging": {
+    "file": "logs/bytebrief.log",
+    "level": "INFO",
+    "max_bytes": 1000000,
+    "backup_count": 3
+  },
+  "scheduler": {
+    "task_name": "ByteBrief",
+    "time": "08:00"
+  }
+}
